@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Most Important Question!!</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgPink: '#FFD9DA',
+                        midPink: '#EA638C',
+                        deepRed: '#89023E',
+                        darkCharcoal: '#1B2021',
+                    },
+                    fontFamily: {
+                        hand: ['Pacifico', 'cursive'],
+                        body: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative transition-colors duration-500">
+
+    <div id="entry-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-pink-100 bg-opacity-95 backdrop-blur-sm cursor-pointer" onclick="startExperience()">
+        <div class="text-6xl mb-4 heartbeat">💌</div>
+        <h2 class="text-2xl font-bold text-deepRed font-hand">I have a question for you...</h2>
+        <p class="mt-2 text-midPink text-sm">(Tap anywhere to open)</p>
+    </div>
+
+    <div id="question-container" class="hidden w-full max-w-2xl px-4 flex-col items-center text-center z-10">
+        
+        <h1 class="text-4xl md:text-5xl mb-6 title-text drop-shadow-sm">Will you be my Valentine?</h1>
+        <div class="flex justify-center mb-8 w-full">
+            <div class="rounded-xl overflow-hidden float-anim">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnl6c2Z2d29xNnRrMjBxeDk4OG54cTJiN2FhOWtzeGRxOHdvZTF2cyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/Zl7u48zLVFgLpRwq6f/giphy.gif" class="w-64 h-64 md:w-80 md:h-80 object-contain" alt="Cute Teddy">
+            </div>
+        </div>
+        <p id="plead-message" class="h-6 text-deepRed font-bold mb-2 text-lg transition-opacity duration-300 opacity-0">Really? 🥺</p>
+
+        <div class="flex items-center justify-center gap-8 w-full relative h-20">
+            <button onclick="acceptLove()" class="bg-deepRed hover:bg-[#6b0230] text-bgPink font-bold py-3 px-8 rounded-full text-xl shadow-lg transform transition hover:scale-110 active:scale-95 z-20">
+                YES ❤️
+            </button>
+            
+            <button id="no-btn" class="bg-darkCharcoal text-white font-bold py-3 px-8 rounded-full text-xl shadow-lg z-20 cursor-not-allowed">
+                NO
+            </button>
+        </div>
+    </div>
+
+    <div id="success-container" class="hidden w-full max-w-2xl px-4 flex-col items-center text-center fade-in">
+        <h1 class="text-5xl md:text-6xl mb-4 title-text text-deepRed">YAYYY!!!
+            <br>
+            <br>
+        I Love You ALOTT! ❤️</h1>
+        <p class="text-xl text-darkCharcoal mb-8 font-semibold">Get ready for chocolate and cuddles, sweetheart ❤️!</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+             <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-deepRed bg-white">
+                <img src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3Z3N0eGhqN2MzNDBsZGtiNjJ3Z2swNnRhdDc1bTF5cHA1aXJzZWthNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/cKzxbcOTpApGQMzX1T/giphy.gif" class="w-full h-auto object-cover" alt="Love Hug">
+            </div>
+            <div class="rounded-xl overflow-hidden shadow-2xl border-4 border-deepRed bg-white">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMnl6c2Z2d29xNnRrMjBxeDk4OG54cTJiN2FhOWtzeGRxOHdvZTF2cyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/rT7WPCciy8oETxLmUV/giphy.gif" class="w-full h-auto object-cover" alt="Happy Dance">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
